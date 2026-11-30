@@ -170,14 +170,64 @@ export const MOCK_PRODUCTS: Product[] = [
       { id: 'img-28', product_id: 'p-006', url: '/Products/PD6/PD6-2.jpeg', alt: 'T-Shirt back', sort_order: 1 },
     ],
     product_sizes: [
-      { id: 's24', product_id: 'p-006', size: 'S', stock: 4 },
-      { id: 's25', product_id: 'p-006', size: 'M', stock: 9 },
-      { id: 's26', product_id: 'p-006', size: 'L', stock: 7 },
-      { id: 's27', product_id: 'p-006', size: 'XL', stock: 5 },
+      { id: 's24', product_id: 'p-006', size: 'XS', stock: 5 },
+      { id: 's25', product_id: 'p-006', size: 'S', stock: 12 },
+      { id: 's26', product_id: 'p-006', size: 'M', stock: 18 },
+      { id: 's27', product_id: 'p-006', size: 'L', stock: 15 },
+      { id: 's28', product_id: 'p-006', size: 'XL', stock: 9 },
     ],
-  },  /*  >>>>>>>>> disbaled
+  },  
   {
-    id: 'p-007', code: 'LL-HD-007', name: 'Zip-Up Track Hoodie',
+    id: 'p-007', code: 'LL-HD-007', name: 'Spidy',
+    description: 'Featuring spidy, inspired by the iconic Soider Man. Crafted from premium French Terry cotton with a refined oversized fit, bringing together everyday comfort and a bold statement of individuality.',
+    price: 499, original_price: 499, category_id: 'cat-3', brand: 'LordLook',
+    tags: ['athletic', 'zip', 'sport'],
+    colors: [
+      
+      { name: 'Red', hex: '#CC2936' },
+      { name: 'Black', hex: '#1A1A1A' },
+
+    ],
+    keywords: ['zip hoodie', 'oversized tees', 'casual wear', 'track hoodie', 'sportswear', 'zip up sweatshirt'],
+    is_trending: true, is_featured: false, is_active: true,
+    rating_avg: 4.2, rating_count: 91, created_at: '', updated_at: '',
+    product_images: [
+      { id: 'img-29', product_id: 'p-007', url: '/Products/PD7/PD7-1.png', alt: 'T-Shirt front', sort_order: 0 },
+      { id: 'img-30', product_id: 'p-007', url: '/Products/PD7/PD7-2.Png', alt: 'T-Shirt back', sort_order: 1 },
+    ],
+    product_sizes: [
+      { id: 's29', product_id: 'p-007', size: 'XS', stock: 5 },
+      { id: 's30', product_id: 'p-007', size: 'S', stock: 12 },
+      { id: 's31', product_id: 'p-007', size: 'M', stock: 18 },
+      { id: 's32', product_id: 'p-007', size: 'L', stock: 15 },
+      { id: 's33', product_id: 'p-007', size: 'XL', stock: 9 },
+    ],
+  },
+  {
+    id: 'p-008', code: 'LL-TR-008', name: 'Veni Vidi Vici',
+    description: 'Featuring the iconic imagery of Julius Caesar, inspired by his legendary words Veni, Vidi, Vici and the enduring legacy of ambition and conquest. Made from premium French Terry cotton with a refined oversized fit. Exceptional comfort with a timeless historical statement.',
+    price: 699, original_price: 999, category_id: 'cat-4', brand: 'LordLook',
+    tags: ['cargo', 'utility', 'streetwear'],
+    colors: [
+      { name: 'Black', hex: '#1A1A1A' },
+    ],
+    keywords: ['cargo pants', 'combat trousers', 'utility pants', 'multi pocket', 'streetwear pants', 'ripstop trousers'],
+    is_trending: false, is_featured: true, is_active: true,
+    rating_avg: 4.6, rating_count: 77, created_at: '', updated_at: '',
+    product_images: [
+      { id: 'img-31', product_id: 'p-008', url: '/Products/PD8/PD8-1.png', alt: 'T-Shirt front', sort_order: 0 },
+      { id: 'img-32', product_id: 'p-008', url: '/Products/PD8/PD8-2.Png', alt: 'T-Shirt back', sort_order: 1 },
+    ],
+    product_sizes: [
+      { id: 's34', product_id: 'p-008', size: 'XS', stock: 5 },
+      { id: 's35', product_id: 'p-008', size: 'S', stock: 12 },
+      { id: 's36', product_id: 'p-008', size: 'M', stock: 18 },
+      { id: 's37', product_id: 'p-008', size: 'L', stock: 15 },
+      { id: 's38', product_id: 'p-008', size: 'XL', stock: 9 },
+    ],
+  }, /*  >>>>>>>>> disbaled   
+ {
+    id: 'p-009', code: 'LL-HD-007', name: 'Zip-Up Track Hoodie',
     description: 'Athletic zip-up hoodie with moisture-wicking inner lining. Perfect for gym sessions or casual streetwear.',
     price: 1799, original_price: 2799, category_id: 'cat-3', brand: 'LordLook',
     tags: ['athletic', 'zip', 'sport'],
@@ -203,33 +253,89 @@ export const MOCK_PRODUCTS: Product[] = [
       { id: 's32', product_id: 'p-007', size: 'XXL', stock: 3 },
     ],
   },
-  {
-    id: 'p-008', code: 'LL-TR-008', name: 'Cargo Combat Trousers',
-    description: 'Durable multi-pocket cargo trousers crafted from ripstop fabric. Utility meets style in this essential wardrobe piece.',
-    price: 2299, original_price: 3499, category_id: 'cat-4', brand: 'LordLook',
-    tags: ['cargo', 'utility', 'streetwear'],
+ {
+    id: 'p-010', code: 'LL-HD-007', name: 'Zip-Up Track Hoodie',
+    description: 'Athletic zip-up hoodie with moisture-wicking inner lining. Perfect for gym sessions or casual streetwear.',
+    price: 1799, original_price: 2799, category_id: 'cat-3', brand: 'LordLook',
+    tags: ['athletic', 'zip', 'sport'],
     colors: [
-      { name: 'Olive', hex: '#556B2F' },
       { name: 'Black', hex: '#1A1A1A' },
-      { name: 'Khaki', hex: '#C3B091' },
-      { name: 'Camel', hex: '#C19A6B' },
+      { name: 'Grey', hex: '#808080' },
+      { name: 'Navy', hex: '#1E3A5F' },
     ],
-    keywords: ['cargo pants', 'combat trousers', 'utility pants', 'multi pocket', 'streetwear pants', 'ripstop trousers'],
-    is_trending: false, is_featured: true, is_active: true,
-    rating_avg: 4.6, rating_count: 77, created_at: '', updated_at: '',
+    keywords: ['zip hoodie', 'athletic hoodie', 'gym wear', 'track hoodie', 'sportswear', 'zip up sweatshirt'],
+    is_trending: true, is_featured: false, is_active: true,
+    rating_avg: 4.2, rating_count: 91, created_at: '', updated_at: '',
     product_images: [
-      { id: 'img-29', product_id: 'p-008', url: 'https://images.pexels.com/photos/914668/pexels-photo-914668.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Cargo Trousers front', sort_order: 0 },
-      { id: 'img-30', product_id: 'p-008', url: 'https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Cargo Trousers pocket', sort_order: 1 },
-      { id: 'img-31', product_id: 'p-008', url: 'https://images.pexels.com/photos/1598508/pexels-photo-1598508.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Cargo Trousers back', sort_order: 2 },
-      { id: 'img-32', product_id: 'p-008', url: 'https://images.pexels.com/photos/1192609/pexels-photo-1192609.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Cargo Trousers lifestyle', sort_order: 3 },
+      { id: 'img-25', product_id: 'p-007', url: 'https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie front', sort_order: 0 },
+      { id: 'img-26', product_id: 'p-007', url: 'https://images.pexels.com/photos/2220316/pexels-photo-2220316.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie back', sort_order: 1 },
+      { id: 'img-27', product_id: 'p-007', url: 'https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie detail', sort_order: 2 },
+      { id: 'img-28', product_id: 'p-007', url: 'https://images.pexels.com/photos/1021693/pexels-photo-1021693.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie lifestyle', sort_order: 3 },
     ],
     product_sizes: [
-      { id: 's33', product_id: 'p-008', size: 'S', stock: 6 },
-      { id: 's34', product_id: 'p-008', size: 'M', stock: 10 },
-      { id: 's35', product_id: 'p-008', size: 'L', stock: 8 },
-      { id: 's36', product_id: 'p-008', size: 'XL', stock: 5 },
+      { id: 's28', product_id: 'p-007', size: 'S', stock: 5 },
+      { id: 's29', product_id: 'p-007', size: 'M', stock: 8 },
+      { id: 's30', product_id: 'p-007', size: 'L', stock: 12 },
+      { id: 's31', product_id: 'p-007', size: 'XL', stock: 7 },
+      { id: 's32', product_id: 'p-007', size: 'XXL', stock: 3 },
     ],
-  },     >>>>>>>>> disbaled */
+  },
+
+ {
+    id: 'p-011', code: 'LL-HD-007', name: 'Zip-Up Track Hoodie',
+    description: 'Athletic zip-up hoodie with moisture-wicking inner lining. Perfect for gym sessions or casual streetwear.',
+    price: 1799, original_price: 2799, category_id: 'cat-3', brand: 'LordLook',
+    tags: ['athletic', 'zip', 'sport'],
+    colors: [
+      { name: 'Black', hex: '#1A1A1A' },
+      { name: 'Grey', hex: '#808080' },
+      { name: 'Navy', hex: '#1E3A5F' },
+    ],
+    keywords: ['zip hoodie', 'athletic hoodie', 'gym wear', 'track hoodie', 'sportswear', 'zip up sweatshirt'],
+    is_trending: true, is_featured: false, is_active: true,
+    rating_avg: 4.2, rating_count: 91, created_at: '', updated_at: '',
+    product_images: [
+      { id: 'img-25', product_id: 'p-007', url: 'https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie front', sort_order: 0 },
+      { id: 'img-26', product_id: 'p-007', url: 'https://images.pexels.com/photos/2220316/pexels-photo-2220316.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie back', sort_order: 1 },
+      { id: 'img-27', product_id: 'p-007', url: 'https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie detail', sort_order: 2 },
+      { id: 'img-28', product_id: 'p-007', url: 'https://images.pexels.com/photos/1021693/pexels-photo-1021693.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie lifestyle', sort_order: 3 },
+    ],
+    product_sizes: [
+      { id: 's28', product_id: 'p-007', size: 'S', stock: 5 },
+      { id: 's29', product_id: 'p-007', size: 'M', stock: 8 },
+      { id: 's30', product_id: 'p-007', size: 'L', stock: 12 },
+      { id: 's31', product_id: 'p-007', size: 'XL', stock: 7 },
+      { id: 's32', product_id: 'p-007', size: 'XXL', stock: 3 },
+    ],
+  },
+
+ {
+    id: 'p-012', code: 'LL-HD-007', name: 'Zip-Up Track Hoodie',
+    description: 'Athletic zip-up hoodie with moisture-wicking inner lining. Perfect for gym sessions or casual streetwear.',
+    price: 1799, original_price: 2799, category_id: 'cat-3', brand: 'LordLook',
+    tags: ['athletic', 'zip', 'sport'],
+    colors: [
+      { name: 'Black', hex: '#1A1A1A' },
+      { name: 'Grey', hex: '#808080' },
+      { name: 'Navy', hex: '#1E3A5F' },
+    ],
+    keywords: ['zip hoodie', 'athletic hoodie', 'gym wear', 'track hoodie', 'sportswear', 'zip up sweatshirt'],
+    is_trending: true, is_featured: false, is_active: true,
+    rating_avg: 4.2, rating_count: 91, created_at: '', updated_at: '',
+    product_images: [
+      { id: 'img-25', product_id: 'p-007', url: 'https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie front', sort_order: 0 },
+      { id: 'img-26', product_id: 'p-007', url: 'https://images.pexels.com/photos/2220316/pexels-photo-2220316.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie back', sort_order: 1 },
+      { id: 'img-27', product_id: 'p-007', url: 'https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie detail', sort_order: 2 },
+      { id: 'img-28', product_id: 'p-007', url: 'https://images.pexels.com/photos/1021693/pexels-photo-1021693.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Track Hoodie lifestyle', sort_order: 3 },
+    ],
+    product_sizes: [
+      { id: 's28', product_id: 'p-007', size: 'S', stock: 5 },
+      { id: 's29', product_id: 'p-007', size: 'M', stock: 8 },
+      { id: 's30', product_id: 'p-007', size: 'L', stock: 12 },
+      { id: 's31', product_id: 'p-007', size: 'XL', stock: 7 },
+      { id: 's32', product_id: 'p-007', size: 'XXL', stock: 3 },
+    ],
+  },  >>>>>>>>> disabled */
 ];
 
 export const ALL_COLORS = [
