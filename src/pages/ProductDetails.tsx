@@ -78,8 +78,7 @@ export default function ProductDetails() {
         .reduce((sum, item) => sum + item.quantity, 0);
       if (inBag >= eventSizeStock(product, selectedSize)) { showToast('No more stock in this size'); return; }
     }
-    addItem(product, selectedSize, selectedColor);
-    showToast('Added to bag');
+    if (!addItem(product, selectedSize, selectedColor)) showToast('This item is no longer available');
   };
 
   return (

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useThemeStore } from './store/themeStore';
 import Navbar from './components/Navbar';
+import CartNotice from './components/CartNotice';
 import BottomNav from './components/BottomNav';
 import Footer from './components/Footer';
 import Loader from './components/Loader';
@@ -44,11 +45,18 @@ export default function App() {
 }
 
 function Storefront() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
   useLayoutEffect(() => {
-    if (pathname.replace(/\/$/, '') === '/products') window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
+    if (!('scrollRestoration' in window.history)) return;
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, search, hash]);
   return (
       <div className={pathname.replace(/\/$/, '') === eventPath ? 'doom-shell min-h-screen' : 'bg-[#FAFAF8] dark:bg-[#0f0f0f] min-h-screen'}>
         <Navbar />
@@ -69,6 +77,7 @@ function Storefront() {
         </main>
         <Footer />
         <BottomNav />
+        <CartNotice />
         <EventPromotion placement="bubble" />
       </div>
   );

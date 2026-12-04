@@ -6,7 +6,7 @@ import { useCartPulse } from './useCartPulse';
 export default function BottomNav() {
   const location = useLocation();
   const cartCount = useCartStore((s) => s.totalItems());
-  const cartIcon = useCartPulse(cartCount);
+  const cartIcon = useCartPulse();
 
   const tabs = [
     { to: '/', label: 'Home', icon: Home },

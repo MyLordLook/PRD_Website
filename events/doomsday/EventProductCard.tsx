@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import type { Product } from '../../src/types';
 import { useCartStore } from '../../src/store/cartStore';
 import { isEventSaleClosed } from './event';
@@ -51,8 +50,7 @@ export default function EventProductCard({ product, live }: { product: Product; 
           event.preventDefault();
           if (isEventSaleClosed(product)) { setNotice('Event sales have ended.'); return; }
           if (!size || !colour || available(size) < 1) { setNotice('Choose an available size.'); return; }
-          addItem(product, size, colour.name);
-          setNotice('Added to bag.');
+          setNotice(addItem(product, size, colour.name) ? '' : 'This size is no longer available.');
         }}>
           <label>Size
             <select value={size} onChange={(event) => setSize(event.target.value)} required>
@@ -61,7 +59,7 @@ export default function EventProductCard({ product, live }: { product: Product; 
             </select>
           </label>
           <button className="doom-action" type="submit" disabled={!size || !colour || available(size) < 1}>Add to Bag</button>
-          <p role="status">{notice} {notice === 'Added to bag.' && <Link to="/cart">View bag</Link>}</p>
+          <p role="status">{notice}</p>
         </form>
       ) : <p>{live ? 'Currently unavailable' : 'Sold out'}</p>}
       {images.length > 0 && (

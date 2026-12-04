@@ -14,7 +14,8 @@ interface CartState {
   items: LocalCartItem[];
   coupon: string;
   discount: number;
-  addItem: (product: Product & { product_images?: ProductImage[] }, size: string, color: string) => void;
+  lastAdded: { revision: number; name: string } | null;
+  addItem: (product: Product & { product_images?: ProductImage[] }, size: string, color: string) => boolean;
   removeItem: (productId: string, size: string, color: string) => void;
   updateQuantity: (productId: string, size: string, color: string, qty: number) => void;
   clearCart: () => void;
@@ -30,23 +31,20 @@ export const useCartStore = create<CartState>()(
       items: [],
       coupon: '',
       discount: 0,
+      lastAdded: null,
       addItem: (product, size, color) => {
         const items = get().items;
         const existing = items.find(
           (i) => i.product.id === product.id && i.size === size && i.color === color
         );
-        if (!eventQuantityAllowed(items, product, size, color, (existing?.quantity ?? 0) + 1)) return;
-        if (existing) {
-          set({
-            items: items.map((i) =>
-              i.product.id === product.id && i.size === size && i.color === color
-                ? { ...i, quantity: i.quantity + 1 }
-                : i
-            ),
-          });
-        } else {
-          set({ items: [...items, { product, size, color, quantity: 1 }] });
-        }
+        if (!eventQuantityAllowed(items, product, size, color, (existing?.quantity ?? 0) + 1)) return false;
+        set({
+          items: existing
+            ? items.map((item) => item === existing ? { ...item, quantity: item.quantity + 1 } : item)
+            : [...items, { product, size, color, quantity: 1 }],
+          lastAdded: { revision: (get().lastAdded?.revision ?? 0) + 1, name: product.name },
+        });
+        return true;
       },
       removeItem: (productId, size, color) => {
         set({
@@ -78,6 +76,6 @@ export const useCartStore = create<CartState>()(
       subtotal: () =>
         get().items.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
     }),
-    { name: 'lordlook-cart' }
+    { name: 'lordlook-cart', partialize: ({ items, coupon, discount }) => ({ items, coupon, discount }) }
   )
 );

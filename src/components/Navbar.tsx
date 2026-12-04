@@ -28,7 +28,7 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const cartCount = useCartStore((s) => s.totalItems());
-  const cartIcon = useCartPulse(cartCount);
+  const cartIcon = useCartPulse();
   const wishlistCount = useWishlistStore((s) => s.items.length);
   const { isDark, toggle } = useThemeStore();
   const searchInputRef = useRef<HTMLInputElement>(null);

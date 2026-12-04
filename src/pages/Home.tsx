@@ -4,6 +4,7 @@ import { MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MOCK_PRODUCTS } from '../lib/mockData';
 import ProductCard from '../components/ProductCard';
+import HomeQuickAdd from '../components/HomeQuickAdd';
 import { EventPromotion } from '../../events/doomsday/EventPage';
 import { eventArtwork, getStorefrontEventStatus, useEventClock } from '../../events/doomsday/event';
 
@@ -102,12 +103,12 @@ export default function Home() {
             key={slide.id}
             className={`absolute inset-0 transition-opacity duration-1000 ${i === selected ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
           >
-            <picture className="block h-full">
+            <picture className={slide.id === EVENT_SLIDE.id ? 'flex h-full items-center bg-[#10251e]' : 'block h-full'}>
               {slide.id === EVENT_SLIDE.id && <source media="(max-width: 767px)" srcSet={eventArtwork.bannerMobile} />}
               <img
                 src={slide.img}
                 alt={slide.tagline}
-                className={`w-full h-full ${slide.id === EVENT_SLIDE.id ? 'bg-[#10251e] object-contain md:object-cover md:object-[center_48%]' : 'object-cover object-top'}`}
+                className={`w-full h-full ${slide.id === EVENT_SLIDE.id ? 'max-h-[180vw] object-cover object-center md:max-h-none md:object-[center_48%]' : 'object-cover object-top'}`}
                 loading={i === 0 ? 'eager' : 'lazy'}
               />
             </picture>
@@ -220,6 +221,7 @@ export default function Home() {
                 variants={fadeUp}
               >
                 <ProductCard product={p} variant="tall" />
+                <HomeQuickAdd product={p} />
               </motion.div>
             ))}
             {newArrivals.slice(2, 3).map((p, i) => (
@@ -232,6 +234,7 @@ export default function Home() {
                 variants={fadeUp}
               >
                 <ProductCard product={p} />
+                <HomeQuickAdd product={p} />
               </motion.div>
             ))}
           </div>
@@ -247,6 +250,7 @@ export default function Home() {
                 variants={fadeUp}
               >
                 <ProductCard product={p} />
+                <HomeQuickAdd product={p} />
               </motion.div>
             ))}
             {newArrivals.slice(3, 4).map((p, i) => (
@@ -259,6 +263,7 @@ export default function Home() {
                 variants={fadeUp}
               >
                 <ProductCard product={p} variant="tall" />
+                <HomeQuickAdd product={p} />
               </motion.div>
             ))}
           </div>
