@@ -34,12 +34,6 @@ const SLIDES = [
     img: '/Banner/banner4.jpg',
     link: '/products?category=cat-3',
   },
-  {
-    id: 5,
-    tagline: 'More Fashion\n Sooner Than You Think',
-    img: '/Banner/banner5.jpg',
-    link: '/products',
-  },
 ];
 
 const EVENT_SLIDE = { id: 0, tagline: 'Avengers: Doomsday', img: eventArtwork.banner };
