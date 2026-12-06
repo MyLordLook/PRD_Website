@@ -24,7 +24,13 @@
 .dark .doom-collection { background: #0b1b16; }
 .doom-section { max-width: 86rem; margin-inline: auto; padding: clamp(1.25rem,5vw,4rem); scroll-margin-top: 4rem; }
 .doom-section h2, .doom-feature h2 { font-size: clamp(2rem,5vw,5rem); margin-bottom: 1.4rem; }
-.doom-products { display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); gap: clamp(.7rem,3vw,2rem); }
+
+.doom-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.7rem, 3vw, 2rem);
+}
+
 .doom-product h3 { font-size: 1.55rem; margin-top: .75rem; }
 .doom-price { margin: .4rem 0 .7rem; }
 .doom-price del { opacity: .7; margin-right: .5em; }
@@ -118,7 +124,13 @@
   .doom-cameo { display: none; }
   .ll-cart-notice-bubble { animation: none; }
 }
-@media (min-width: 768px) { .doom-overlay { bottom: 1.25rem; width: clamp(10rem, 13vw, 12rem); } }
+@media (min-width: 768px) {
+  .doom-products {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .doom-overlay { bottom: 1.25rem; width: clamp(10rem, 13vw, 12rem); }
+}
 @media (max-width: 767px) {
   .doom-hero { display: block; min-height: 0; }
   .doom-hero > picture, .doom-hero > picture > img { position: static; display: block; height: auto; }
