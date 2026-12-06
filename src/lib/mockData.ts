@@ -193,7 +193,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating_avg: 4.2, rating_count: 91, created_at: '', updated_at: '',
     product_images: [
       { id: 'img-29', product_id: 'p-007', url: '/Products/PD7/PD7-1.png', alt: 'T-Shirt front', sort_order: 0 },
-      { id: 'img-30', product_id: 'p-007', url: '/Products/PD7/PD7-2.Png', alt: 'T-Shirt back', sort_order: 1 },
+      { id: 'img-30', product_id: 'p-007', url: '/Products/PD7/PD7-2.png', alt: 'T-Shirt back', sort_order: 1 },
     ],
     product_sizes: [
       { id: 's29', product_id: 'p-007', size: 'XS', stock: 5 },
@@ -216,7 +216,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating_avg: 4.6, rating_count: 77, created_at: '', updated_at: '',
     product_images: [
       { id: 'img-31', product_id: 'p-008', url: '/Products/PD8/PD8-1.png', alt: 'T-Shirt front', sort_order: 0 },
-      { id: 'img-32', product_id: 'p-008', url: '/Products/PD8/PD8-2.Png', alt: 'T-Shirt back', sort_order: 1 },
+      { id: 'img-32', product_id: 'p-008', url: '/Products/PD8/PD8-2.png', alt: 'T-Shirt back', sort_order: 1 },
     ],
     product_sizes: [
       { id: 's34', product_id: 'p-008', size: 'XS', stock: 5 },
