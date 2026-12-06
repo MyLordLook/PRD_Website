@@ -19,7 +19,7 @@ interface EventProductConfig {
 const products: EventProductConfig[] = [
   { code: 'LL-001', name: 'Doom 1', prefix: 'doom-1', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
   { code: 'LL-002', name: 'Doom 2', prefix: 'doom-2', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
-  { code: 'LL-003', name: 'Doom 3', prefix: 'doom-3', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
+  { code: 'LL-003', name: 'Doom 3', prefix: 'doom-3', color: { name: 'Green', hex: '#245c36' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
   { code: 'LL-004', name: 'Loki', prefix: 'loki', color: { name: 'Green', hex: '#245c36' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
 ];
 
