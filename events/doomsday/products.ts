@@ -7,6 +7,8 @@ export const eventOriginalPrice = 1299;
 const artwork = [
   { code: 'LL-001', name: 'Doom 1', prefix: 'doom-1' },
   { code: 'LL-002', name: 'Doom 2', prefix: 'doom-2' },
+  { code: 'LL-003', name: 'Doom 3', prefix: 'doom-3' },
+  { code: 'LL-004', name: 'Loki', prefix: 'loki' },
 ];
 
 // Replace null with actual stock counts for every size when launch inventory is confirmed.
@@ -14,6 +16,8 @@ const artwork = [
 const stock: Record<string, Partial<Record<SizeOption, number>> | null> = {
   'LL-001': { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 },
   'LL-002': { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 },
+  'LL-003': { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 },
+  'LL-004': { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 },
 };
 
 export const placeholders = Array.from({ length: 6 }, (_, index) => ({
