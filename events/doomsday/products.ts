@@ -17,8 +17,8 @@ interface EventProductConfig {
 // The prefix must match both image filenames, e.g. loki-back.webp and loki-front.webp.
 // Use 0 for an out-of-stock size and null when stock counts are pending.
 const products: EventProductConfig[] = [
-  { code: 'LL-001', name: 'Doomsday', prefix: 'doom-1', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
-  { code: 'LL-002', name: 'Dr.Doom', prefix: 'doom-2', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
+  { code: 'LL-001', name: 'Doom', prefix: 'doom-1', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
+  { code: 'LL-002', name: 'Dr.Victor Von Doom', prefix: 'doom-2', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
   { code: 'LL-003', name: 'Reign of Doom', prefix: 'doom-3', color: { name: 'Green', hex: '#245c36' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
   { code: 'LL-004', name: 'Loki', prefix: 'loki', color: { name: 'Green', hex: '#245c36' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
   { code: 'LL-005', name: 'Thor', prefix: 'thor', color: { name: 'Black', hex: '#111111' }, stock: { XS: 30, S: 30, M: 30, L: 30, XL: 30, XXL: 30 } },
