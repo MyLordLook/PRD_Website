@@ -3,7 +3,7 @@ import { assetPath, eventProducts, stockConfigured } from './products';
 
 export const eventEnabled = true;
 export const eventPath = '/events/doomsday';
-export const eventDeadline = Date.parse('2026-12-11T00:00:00+05:30');
+export const eventDeadline = Date.parse('2026-12-12T00:00:00+05:30');
 export const playEventTransition = true;
 
 // Update event artwork filenames here. Assets are published with the event folder.
