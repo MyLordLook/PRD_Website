@@ -1,122 +1,266 @@
-import { useCallback, useState } from 'react';
-import type { MouseEvent } from 'react';
-import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
-import EventLoader from './EventLoader';
-import EventProductCard from './EventProductCard';
-import { eventProducts } from './products';
-import './event.css';
-import { eventArtwork, eventPath, formatEventTime, getStorefrontEventStatus, playEventTransition, useEventClock } from './event';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { Product } from '../../src/types';
+import { useCartStore } from '../../src/store/cartStore';
+import { isEventSaleClosed } from './event';
 
-export function EventPromotion({ placement, bannerActive = false }: { placement: 'banner' | 'bubble'; bannerActive?: boolean }) {
-  const { pathname, search } = useLocation();
-  const navigate = useNavigate();
-  const [entering, setEntering] = useState(false);
-  const openEvent = useCallback(() => {
-    setEntering(false);
-    window.scrollTo(0, 0);
-    navigate(eventPath, { state: { eventTransitionPlayed: true } });
-  }, [navigate]);
+const rupees = (amount: number) =>
+  `₹${amount.toLocaleString('en-IN')}`;
 
-  const startTransition = (click: MouseEvent<HTMLAnchorElement>) => {
-    if (!playEventTransition || click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return;
-    click.preventDefault();
-    setEntering(true);
+// Uses the WhatsApp number already used by checkout.
+const STOCK_ENQUIRY_WHATSAPP = '919497160097';
+
+export default function EventProductCard({
+  product,
+  live,
+  ended = false,
+}: {
+  product: Product;
+  live: boolean;
+  ended?: boolean;
+}) {
+  const images = product.product_images ?? [];
+  const variants = product.product_sizes ?? [];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const touchStart = useRef(0);
+
+  const [photo, setPhoto] = useState(0);
+  const [size, setSize] = useState('');
+  const [notice, setNotice] = useState('');
+
+  const colour = product.colors[0];
+  const items = useCartStore((state) => state.items);
+  const addItem = useCartStore((state) => state.addItem);
+
+  const available = (value: string) => {
+    const stock =
+      variants.find((variant) => variant.size === value)?.stock ?? 0;
+    const inBag = items
+      .filter(
+        (item) => item.product.id === product.id && item.size === value,
+      )
+      .reduce((sum, item) => sum + item.quantity, 0);
+
+    return stock - inBag;
   };
-  const isBanner = placement === 'banner';
-  const visible = isBanner ? bannerActive : pathname === '/' || pathname === '/products';
-  const now = useEventClock(visible);
-  if (entering) return <EventLoader onComplete={openEvent} />;
-  if (!visible || getStorefrontEventStatus(now, search) !== 'live') return null;
 
-  if (isBanner) {
-    return (
-      <Link
-        to={eventPath}
-        onClick={startTransition}
-        aria-label="View the Avengers: Doomsday collection"
-        className="absolute inset-0 z-20 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
-      />
-    );
-  }
+  const canBuy = live && variants.some((variant) => variant.stock > 0);
 
-  return (
-    <Link to={eventPath} onClick={startTransition} aria-label="View the event collection" className="doom-overlay">
-      <img src={eventArtwork.overlay} alt="" width="384" height="384" />
-      <span className="doom-countdown" aria-hidden="true">
-        {formatEventTime(now).split(':').map((value, index) => (
-          <span className="doom-countdown-unit" key={index}>
-            <span className="doom-countdown-digits">
-              {[...value].map((digit, place) => (
-                <span key={place} className="doom-clock-digit" data-digit={digit}>
-                  {Array.from({ length: 7 }, (_, segment) => <i key={segment} />)}
-                </span>
-              ))}
-            </span>
-            <span>{['D', 'H', 'M', 'S'][index]}</span>
-          </span>
-        ))}
-      </span>
-    </Link>
-  );
-}
+  const enquiryText = [
+    `Hi, I have a stock enquiry about ${product.name} (${product.code}).`,
+    `Size of interest: ${size || 'Not selected'}.`,
+    'Could you let me know if or when it may be restocked, the estimated delivery time, and any other available options?',
+  ].join('\n');
 
-export default function EventPage() {
-  const { search, state } = useLocation();
-  const transitionPlayed = useNavigationType() === 'PUSH' && state?.eventTransitionPlayed === true;
-  const [showLoader, setShowLoader] = useState(playEventTransition && !transitionPlayed);
-  const dismissLoader = useCallback(() => setShowLoader(false), []);
-  const status = getStorefrontEventStatus(useEventClock(true), search);
+  const enquiryUrl =
+    `https://wa.me/${STOCK_ENQUIRY_WHATSAPP}` +
+    `?text=${encodeURIComponent(enquiryText)}`;
+
+  const stepPhoto = (direction: number) => {
+    setPhoto((index) => (index + direction + images.length) % images.length);
+  };
+
+  useEffect(() => {
+    const gallery = dialog.current;
+
+    return () => {
+      if (gallery?.open) gallery.close();
+    };
+  }, []);
 
   return (
-    <article className="doom-page">
-      {showLoader && <EventLoader onComplete={dismissLoader} />}
-      <section className="doom-hero">
-        <picture>
-          <source media="(max-width: 767px)" srcSet={eventArtwork.heroMobile} />
-          <img src={eventArtwork.hero} alt="" fetchPriority="high" />
-        </picture>
-        <div className="doom-hero-copy">
-          <p className="doom-kicker">Avengers: Doomsday</p>
-          <h1>The world<br />is his.</h1>
-          <p className="doom-kicker doom-tagline">Dress accordingly.</p>
-          <p>An exclusive uniform for the end of everything.<br />Oversized silhouettes. Uncompromising presence.</p>
-          {status === 'live'
-            ? <a href="#collection" className="doom-action">Enter the collection <span aria-hidden="true">↗</span></a>
-            : <p className="doom-status" role="status">{status === 'ended' ? 'Event ended' : 'Sold out'}</p>}
-          {status !== 'ended' && <p className="doom-kicker">Limited run · Ends 11 December at 12:00 a.m. IST</p>}
-        </div>
-      </section>
-      {status !== 'ended' && (
-        <>
-          <div className="doom-sub-banner"><strong className="doom-world-title">The World of Doom</strong></div>
-          <section id="collection" className="doom-collection">
-            <div className="doom-section">
-              <h2>The collection</h2>
-              <ul className="doom-products">
-                {eventProducts.map((product) => <EventProductCard key={product.id} product={product} live={status === 'live'} />)}
-              </ul>
-            </div>
-          </section>
-          <section className="doom-feature">
-            <img src={eventArtwork.bottom} alt="Doomsday T-shirt hanging on display" loading="lazy" />
-            <div>
-              <p className="doom-world-title">The World of Doom</p>
-              <h2>All will<br /><strong>bow.</strong></h2>
-              <p className="doom-kicker doom-tagline">Not you.</p>
-              <p>Born from the ruins. Made for those who refuse to disappear. A collision of brutal architecture, battle-worn textures and uncompromising streetwear.</p>
-              <p>This is a declaration.</p>
-            </div>
-          </section>
-          <section className="doom-section">
-            <h2>No detail surrenders.</h2>
-            <div className="doom-detail-blocks">
-              <div><h3>Heavy by design</h3><p>Oversized silhouettes. Unmistakable presence.</p></div>
-              <div><h3>Forged, not finished</h3><p>Battle-worn graphics and an uncompromising look.</p></div>
-              <div><h3>Finite by nature</h3><p>Available while the event lasts.</p></div>
-            </div>
-          </section>
-        </>
+    <li className="doom-product">
+      {images.length > 0 && (
+        <button
+          type="button"
+          className="doom-photo"
+          aria-label={`View ${product.name} photos`}
+          onClick={() => {
+            setPhoto(0);
+            dialog.current?.showModal();
+          }}
+        >
+          <img
+            src={images[0].url}
+            alt={images[0].alt}
+            width="940"
+            height="1174"
+            loading="lazy"
+          />
+        </button>
       )}
-    </article>
+
+      <h3>{product.name}</h3>
+
+      <p className="doom-price">
+        <del>{rupees(product.original_price)}</del>{' '}
+        <strong>{rupees(product.price)}</strong>
+      </p>
+
+      {colour && (
+        <p className="doom-colour">
+          <span
+            aria-hidden="true"
+            style={{ backgroundColor: colour.hex }}
+          />
+          {colour.name}
+        </p>
+      )}
+
+      {canBuy ? (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+
+            if (isEventSaleClosed(product)) {
+              setNotice('Event sales have ended.');
+              return;
+            }
+
+            if (!size || !colour || available(size) < 1) {
+              setNotice('Choose an available size.');
+              return;
+            }
+
+            setNotice(
+              addItem(product, size, colour.name)
+                ? ''
+                : 'This size is no longer available.',
+            );
+          }}
+        >
+          <label>
+            Size
+            <select
+              value={size}
+              onChange={(event) => setSize(event.target.value)}
+              required
+            >
+              <option value="">Select size</option>
+              {variants.map((variant) => (
+                <option
+                  key={variant.id}
+                  value={variant.size}
+                  disabled={available(variant.size) < 1}
+                >
+                  {variant.size}
+                  {available(variant.size) < 1 ? ' — unavailable' : ''}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <button
+            className="doom-action"
+            type="submit"
+            disabled={!size || !colour || available(size) < 1}
+          >
+            Add to Bag
+          </button>
+
+          <p role="status">
+            {notice}
+            {notice === 'Added to bag.' && (
+              <>
+                {' '}
+                <Link to="/cart">View bag</Link>
+              </>
+            )}
+          </p>
+        </form>
+      ) : ended ? (
+        <div className="doom-enquiry-form">
+          <label>
+            Size of interest (optional)
+            <select
+              value={size}
+              onChange={(event) => setSize(event.target.value)}
+            >
+              <option value="">Select a size</option>
+              {variants.map((variant) => (
+                <option key={variant.id} value={variant.size}>
+                  {variant.size}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <a
+            className="doom-action"
+            href={enquiryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Enquire about restock &amp; delivery
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      ) : (
+        <p>{live ? 'Currently unavailable' : 'Sold out'}</p>
+      )}
+
+      {images.length > 0 && (
+        <dialog
+          ref={dialog}
+          className="doom-gallery"
+          aria-label={`${product.name} photo gallery`}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft') stepPhoto(-1);
+            if (event.key === 'ArrowRight') stepPhoto(1);
+          }}
+          onTouchStart={(event) => {
+            touchStart.current = event.touches[0].clientX;
+          }}
+          onTouchEnd={(event) => {
+            const distance =
+              touchStart.current - event.changedTouches[0].clientX;
+
+            if (Math.abs(distance) > 40) {
+              stepPhoto(distance > 0 ? 1 : -1);
+            }
+          }}
+          onClick={(event) => {
+            if (event.target === dialog.current) {
+              dialog.current?.close();
+            }
+          }}
+        >
+          <button
+            type="button"
+            className="doom-gallery-close"
+            aria-label="Close gallery"
+            onClick={() => dialog.current?.close()}
+          >
+            ×
+          </button>
+
+          <img
+            src={images[photo].url}
+            alt={images[photo].alt}
+            loading="lazy"
+          />
+
+          <div className="doom-gallery-controls">
+            <button
+              type="button"
+              aria-label="Previous photo"
+              onClick={() => stepPhoto(-1)}
+            >
+              ‹
+            </button>
+            <span aria-live="polite">
+              {photo === 0 ? 'Back view' : 'Front view'}
+            </span>
+            <button
+              type="button"
+              aria-label="Next photo"
+              onClick={() => stepPhoto(1)}
+            >
+              ›
+            </button>
+          </div>
+        </dialog>
+      )}
+    </li>
   );
 }
