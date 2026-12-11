@@ -126,10 +126,13 @@
 }
 @media (min-width: 768px) {
   .doom-products {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   }
 
-  .doom-overlay { bottom: 1.25rem; width: clamp(10rem, 13vw, 12rem); }
+  .doom-overlay {
+    bottom: 1.25rem;
+    width: 9rem;
+  }
 }
 @media (max-width: 767px) {
   .doom-hero { display: block; min-height: 0; }
