@@ -29,6 +29,15 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.7rem, 3vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .doom-products {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
 }
 
 .doom-product h3 { font-size: 1.55rem; margin-top: .75rem; }
@@ -57,23 +66,44 @@
 .doom-gallery-close { position: absolute; top: .8rem; right: .8rem; background: #10251e; }
 .doom-gallery button { min-width: 44px; min-height: 44px; font-size: 1.5rem; }
 .doom-gallery-controls { display: flex; align-items: center; justify-content: space-between; }
-.doom-overlay { position: fixed; right: .75rem; bottom: calc(4.5rem + env(safe-area-inset-bottom)); width: clamp(8.25rem, 34vw, 10rem); z-index: 30; }
-.doom-overlay img { display: block; width: 100%; height: auto; }
-.doom-countdown { display: flex; justify-content: center; align-items: center; gap: 2px; background: #050805; color: #4cf535; padding: .35rem .2rem; border: 1px solid #42a43a; }
-.doom-countdown-unit { display: grid; justify-items: center; gap: 3px; font: 700 9px/1 monospace; }
-.doom-countdown-unit + .doom-countdown-unit { border-left: 1px solid #275921; padding-left: 4px; margin-left: 2px; }
-.doom-countdown-digits { display: flex; gap: 2px; }
-.doom-clock-digit { position: relative; width: 8px; height: 14px; }
-.doom-clock-digit i { position: absolute; display: block; background: #213320; }
-.doom-clock-digit i:nth-child(1), .doom-clock-digit i:nth-child(4), .doom-clock-digit i:nth-child(7) { width: 5px; height: 2px; left: 1.5px; }
-.doom-clock-digit i:nth-child(2), .doom-clock-digit i:nth-child(3), .doom-clock-digit i:nth-child(5), .doom-clock-digit i:nth-child(6) { width: 2px; height: 5px; }
-.doom-clock-digit i:nth-child(1) { top: 0; }
-.doom-clock-digit i:nth-child(7) { top: 6px; }
-.doom-clock-digit i:nth-child(4) { bottom: 0; }
-.doom-clock-digit i:nth-child(2), .doom-clock-digit i:nth-child(6) { top: 1px; }
-.doom-clock-digit i:nth-child(3), .doom-clock-digit i:nth-child(5) { bottom: 1px; }
-.doom-clock-digit i:nth-child(2), .doom-clock-digit i:nth-child(3) { right: 0; }
-.doom-clock-digit i:nth-child(5), .doom-clock-digit i:nth-child(6) { left: 0; }
+.doom-overlay {
+  position: fixed;
+  right: .75rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  display: block;
+  width: clamp(8.25rem, 34vw, 10rem);
+  z-index: 30;
+  text-decoration: none;
+}
+
+.doom-overlay img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.doom-enquire-now {
+  display: flex;
+  min-height: 1.8rem;
+  align-items: center;
+  justify-content: center;
+  background: #050805;
+  color: #4cf535;
+  border: 1px solid #42a43a;
+  padding: .35rem .2rem;
+  font: 700 9px/1 monospace;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.doom-overlay:focus-visible {
+  outline: 2px solid #c0ebaa;
+  outline-offset: 4px;
+}
+
+.doom-overlay:active {
+  filter: drop-shadow(0 0 8px #b6ff81);
+}
 .doom-loader { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; overflow: hidden; overscroll-behavior: contain; }
 .doom-loader--light { background: #fafaf8; }
 .doom-loader--dark { background: #090c0a; }
@@ -144,54 +174,34 @@
   .doom-hero::before { background: linear-gradient(90deg,#07110deb,#07110d55); }
 }
 
-.doom-clock-digit[data-digit="0"] i:nth-child(1),
-.doom-clock-digit[data-digit="0"] i:nth-child(2),
-.doom-clock-digit[data-digit="0"] i:nth-child(3),
-.doom-clock-digit[data-digit="0"] i:nth-child(4),
-.doom-clock-digit[data-digit="0"] i:nth-child(5),
-.doom-clock-digit[data-digit="0"] i:nth-child(6),
-.doom-clock-digit[data-digit="1"] i:nth-child(2),
-.doom-clock-digit[data-digit="1"] i:nth-child(3),
-.doom-clock-digit[data-digit="2"] i:nth-child(1),
-.doom-clock-digit[data-digit="2"] i:nth-child(2),
-.doom-clock-digit[data-digit="2"] i:nth-child(7),
-.doom-clock-digit[data-digit="2"] i:nth-child(5),
-.doom-clock-digit[data-digit="2"] i:nth-child(4),
-.doom-clock-digit[data-digit="3"] i:nth-child(1),
-.doom-clock-digit[data-digit="3"] i:nth-child(2),
-.doom-clock-digit[data-digit="3"] i:nth-child(3),
-.doom-clock-digit[data-digit="3"] i:nth-child(4),
-.doom-clock-digit[data-digit="3"] i:nth-child(7),
-.doom-clock-digit[data-digit="4"] i:nth-child(6),
-.doom-clock-digit[data-digit="4"] i:nth-child(2),
-.doom-clock-digit[data-digit="4"] i:nth-child(3),
-.doom-clock-digit[data-digit="4"] i:nth-child(7),
-.doom-clock-digit[data-digit="5"] i:nth-child(1),
-.doom-clock-digit[data-digit="5"] i:nth-child(6),
-.doom-clock-digit[data-digit="5"] i:nth-child(3),
-.doom-clock-digit[data-digit="5"] i:nth-child(7),
-.doom-clock-digit[data-digit="5"] i:nth-child(4),
-.doom-clock-digit[data-digit="6"] i:nth-child(1),
-.doom-clock-digit[data-digit="6"] i:nth-child(6),
-.doom-clock-digit[data-digit="6"] i:nth-child(5),
-.doom-clock-digit[data-digit="6"] i:nth-child(4),
-.doom-clock-digit[data-digit="6"] i:nth-child(3),
-.doom-clock-digit[data-digit="6"] i:nth-child(7),
-.doom-clock-digit[data-digit="7"] i:nth-child(1),
-.doom-clock-digit[data-digit="7"] i:nth-child(2),
-.doom-clock-digit[data-digit="7"] i:nth-child(3),
-.doom-clock-digit[data-digit="8"] i:nth-child(1),
-.doom-clock-digit[data-digit="8"] i:nth-child(2),
-.doom-clock-digit[data-digit="8"] i:nth-child(3),
-.doom-clock-digit[data-digit="8"] i:nth-child(4),
-.doom-clock-digit[data-digit="8"] i:nth-child(5),
-.doom-clock-digit[data-digit="8"] i:nth-child(6),
-.doom-clock-digit[data-digit="8"] i:nth-child(7),
-.doom-clock-digit[data-digit="9"] i:nth-child(1),
-.doom-clock-digit[data-digit="9"] i:nth-child(2),
-.doom-clock-digit[data-digit="9"] i:nth-child(3),
-.doom-clock-digit[data-digit="9"] i:nth-child(6),
-.doom-clock-digit[data-digit="9"] i:nth-child(4),
-.doom-clock-digit[data-digit="9"] i:nth-child(7) { background: currentColor; }
-
 .doom-shell > footer :is(h3,h4,p,a,input) { color: var(--doom-ink); }
+.doom-enquiry-note {
+  margin-top: .4rem;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.doom-enquiry-form {
+  display: grid;
+  gap: .5rem;
+}
+
+.doom-enquiry-form label {
+  display: grid;
+  gap: .2rem;
+  font-size: .85rem;
+}
+
+.doom-enquiry-form select {
+  min-width: 0;
+  padding: .5rem;
+  background: #0c1d17;
+  border: 1px solid #a8c6ac77;
+  color: #fff;
+}
+
+.doom-enquiry-form .doom-action {
+  justify-content: center;
+  text-align: center;
+}

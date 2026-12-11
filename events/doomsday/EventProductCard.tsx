@@ -4,10 +4,7 @@ import type { Product } from '../../src/types';
 import { useCartStore } from '../../src/store/cartStore';
 import { isEventSaleClosed } from './event';
 
-const rupees = (amount: number) =>
-  `₹${amount.toLocaleString('en-IN')}`;
-
-// Uses the WhatsApp number already used by checkout.
+const rupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
 const STOCK_ENQUIRY_WHATSAPP = '919497160097';
 
 export default function EventProductCard({
@@ -33,12 +30,9 @@ export default function EventProductCard({
   const addItem = useCartStore((state) => state.addItem);
 
   const available = (value: string) => {
-    const stock =
-      variants.find((variant) => variant.size === value)?.stock ?? 0;
+    const stock = variants.find((variant) => variant.size === value)?.stock ?? 0;
     const inBag = items
-      .filter(
-        (item) => item.product.id === product.id && item.size === value,
-      )
+      .filter((item) => item.product.id === product.id && item.size === value)
       .reduce((sum, item) => sum + item.quantity, 0);
 
     return stock - inBag;
@@ -53,8 +47,7 @@ export default function EventProductCard({
   ].join('\n');
 
   const enquiryUrl =
-    `https://wa.me/${STOCK_ENQUIRY_WHATSAPP}` +
-    `?text=${encodeURIComponent(enquiryText)}`;
+    `https://wa.me/${STOCK_ENQUIRY_WHATSAPP}?text=${encodeURIComponent(enquiryText)}`;
 
   const stepPhoto = (direction: number) => {
     setPhoto((index) => (index + direction + images.length) % images.length);
@@ -62,7 +55,6 @@ export default function EventProductCard({
 
   useEffect(() => {
     const gallery = dialog.current;
-
     return () => {
       if (gallery?.open) gallery.close();
     };
@@ -124,7 +116,7 @@ export default function EventProductCard({
 
             setNotice(
               addItem(product, size, colour.name)
-                ? ''
+                ? 'Added to bag.'
                 : 'This size is no longer available.',
             );
           }}
@@ -137,16 +129,20 @@ export default function EventProductCard({
               required
             >
               <option value="">Select size</option>
-              {variants.map((variant) => (
-                <option
-                  key={variant.id}
-                  value={variant.size}
-                  disabled={available(variant.size) < 1}
-                >
-                  {variant.size}
-                  {available(variant.size) < 1 ? ' — unavailable' : ''}
-                </option>
-              ))}
+              {variants.map((variant) => {
+                const isUnavailable = available(variant.size) < 1;
+
+                return (
+                  <option
+                    key={variant.id}
+                    value={variant.size}
+                    disabled={isUnavailable}
+                  >
+                    {variant.size}
+                    {isUnavailable ? ' — unavailable' : ''}
+                  </option>
+                );
+              })}
             </select>
           </label>
 
@@ -159,23 +155,15 @@ export default function EventProductCard({
           </button>
 
           <p role="status">
-            {notice}
-            {notice === 'Added to bag.' && (
-              <>
-                {' '}
-                <Link to="/cart">View bag</Link>
-              </>
-            )}
+            {notice}{' '}
+            {notice === 'Added to bag.' && <Link to="/cart">View bag</Link>}
           </p>
         </form>
       ) : ended ? (
         <div className="doom-enquiry-form">
           <label>
             Size of interest (optional)
-            <select
-              value={size}
-              onChange={(event) => setSize(event.target.value)}
-            >
+            <select value={size} onChange={(event) => setSize(event.target.value)}>
               <option value="">Select a size</option>
               {variants.map((variant) => (
                 <option key={variant.id} value={variant.size}>
@@ -212,17 +200,11 @@ export default function EventProductCard({
             touchStart.current = event.touches[0].clientX;
           }}
           onTouchEnd={(event) => {
-            const distance =
-              touchStart.current - event.changedTouches[0].clientX;
-
-            if (Math.abs(distance) > 40) {
-              stepPhoto(distance > 0 ? 1 : -1);
-            }
+            const distance = touchStart.current - event.changedTouches[0].clientX;
+            if (Math.abs(distance) > 40) stepPhoto(distance > 0 ? 1 : -1);
           }}
           onClick={(event) => {
-            if (event.target === dialog.current) {
-              dialog.current?.close();
-            }
+            if (event.target === dialog.current) dialog.current?.close();
           }}
         >
           <button
@@ -234,11 +216,7 @@ export default function EventProductCard({
             ×
           </button>
 
-          <img
-            src={images[photo].url}
-            alt={images[photo].alt}
-            loading="lazy"
-          />
+          <img src={images[photo].url} alt={images[photo].alt} loading="lazy" />
 
           <div className="doom-gallery-controls">
             <button
@@ -248,9 +226,11 @@ export default function EventProductCard({
             >
               ‹
             </button>
+
             <span aria-live="polite">
               {photo === 0 ? 'Back view' : 'Front view'}
             </span>
+
             <button
               type="button"
               aria-label="Next photo"
