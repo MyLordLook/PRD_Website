@@ -28,7 +28,7 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const cartCount = useCartStore((s) => s.totalItems());
-  const cartIcon = useCartPulse();
+  const cartIcon = useCartPulse(cartCount);
   const wishlistCount = useWishlistStore((s) => s.items.length);
   const { isDark, toggle } = useThemeStore();
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -74,6 +74,13 @@ export default function Navbar() {
   const handleTrending = (term: string) => {
     navigate(`/products?q=${encodeURIComponent(term)}`);
     setSearchOpen(false);
+  };
+
+  const openPrivacySettings = () => {
+    setMenuOpen(false);
+    window.setTimeout(() => {
+      window.dispatchEvent(new Event('lordlook:open-privacy-settings'));
+    }, 260);
   };
 
   const links = [
@@ -256,7 +263,14 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="px-8 sm:px-16 pb-8 flex items-center gap-6">
+            <div className="px-8 sm:px-16 pb-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+              <button
+                onClick={openPrivacySettings}
+                aria-controls="ll-consent-panel"
+                className="flex items-center gap-2 label-upper text-[#888888] hover:text-[#1a1a1a] dark:hover:text-[#f0ede8] transition-colors"
+              >
+                Privacy Settings
+              </button>
               <button onClick={toggle} className="flex items-center gap-2 label-upper text-[#888888] hover:text-[#1a1a1a] dark:hover:text-[#f0ede8] transition-colors">
                 {isDark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
                 {isDark ? 'Light Mode' : 'Dark Mode'}

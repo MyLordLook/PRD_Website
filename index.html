@@ -58,8 +58,7 @@
     </script>
 
     <style>
-      .ll-consent-panel,
-      .ll-consent-settings {
+      .ll-consent-panel {
         z-index: 9999;
         font-family: Inter, system-ui, sans-serif;
       }
@@ -77,8 +76,7 @@
         box-shadow: 0 12px 42px #0003;
       }
 
-      .ll-consent-panel[hidden],
-      .ll-consent-settings[hidden] {
+      .ll-consent-panel[hidden] {
         display: none;
       }
 
@@ -103,8 +101,7 @@
       }
 
       .ll-consent-allow,
-      .ll-consent-decline,
-      .ll-consent-settings {
+      .ll-consent-decline {
         min-height: 44px;
         font: inherit;
         cursor: pointer;
@@ -138,22 +135,9 @@
         color: #171a17;
       }
 
-      .ll-consent-settings {
-        position: fixed;
-        right: max(1rem, env(safe-area-inset-right));
-        bottom: max(1rem, env(safe-area-inset-bottom));
-        padding: 0.65rem 0.9rem;
-        color: #fff;
-        background: #173a2c;
-        border: 1px solid #fff8;
-        border-radius: 999px;
-        box-shadow: 0 4px 18px #0004;
-        font-size: 0.8rem;
-      }
 
       .ll-consent-allow:focus-visible,
-      .ll-consent-decline:focus-visible,
-      .ll-consent-settings:focus-visible {
+      .ll-consent-decline:focus-visible {
         outline: 3px solid #83b89b;
         outline-offset: 3px;
       }
@@ -176,10 +160,7 @@
           min-height: 44px;
         }
 
-        .ll-consent-settings {
-          right: max(0.75rem, env(safe-area-inset-right));
-          bottom: max(0.75rem, env(safe-area-inset-bottom));
-        }
+
       }
     </style>
 
@@ -245,16 +226,6 @@
       </div>
     </section>
 
-    <button
-      id="ll-consent-settings"
-      class="ll-consent-settings"
-      type="button"
-      aria-controls="ll-consent-panel"
-      aria-expanded="false"
-      hidden
-    >
-      Privacy settings
-    </button>
 
     <div id="root"></div>
 
@@ -265,7 +236,7 @@
         var panel = document.getElementById("ll-consent-panel");
         var allowButton = document.getElementById("ll-consent-allow");
         var declineButton = document.getElementById("ll-consent-decline");
-        var settingsButton = document.getElementById("ll-consent-settings");
+
         var analyticsLoaded = false;
 
         // Keep Analytics disabled unless the visitor has allowed it.
@@ -337,8 +308,7 @@
           var hasChoice = choice === "granted" || choice === "denied";
 
           panel.hidden = hasChoice;
-          settingsButton.hidden = !hasChoice;
-          settingsButton.setAttribute("aria-expanded", "false");
+
 
           if (choice === "granted") {
             grantAnalytics();
@@ -360,13 +330,10 @@
           choose("denied");
         });
 
-        settingsButton.addEventListener("click", function () {
+        window.addEventListener("lordlook:open-privacy-settings", function () {
           panel.hidden = false;
-          settingsButton.hidden = true;
-          settingsButton.setAttribute("aria-expanded", "true");
           allowButton.focus();
         });
-
         window.addEventListener("storage", function (event) {
           if (event.key === storageKey) {
             renderChoice(event.newValue);
@@ -379,7 +346,6 @@
           renderChoice(savedChoice);
         } else {
           panel.hidden = false;
-          settingsButton.hidden = true;
           denyAnalytics();
         }
       })();
